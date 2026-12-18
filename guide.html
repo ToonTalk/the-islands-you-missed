@@ -7,6 +7,9 @@
   <title>How to play · The Islands You Missed</title>
   <link rel="icon" href="assets/island.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="install.css">
+  <script defer src="assets/microbit-usb-1.0.3.js"></script>
+  <script defer src="install.js"></script>
 </head>
 <body class="manual">
   <div class="scene" aria-hidden="true"></div>
@@ -17,9 +20,14 @@
     </a>
     <nav aria-label="Main">
       <a href="index.html#resume" class="help"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7m-7-7h18"/></svg>Simulator</a>
-      <a class="download" href="The-Islands-You-Missed.hex" download aria-label="Download HEX for micro:bit V2">
-        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download HEX</span>
-      </a>
+      <div class="transfers">
+        <button class="install" type="button" aria-haspopup="dialog" aria-controls="installer">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3v5m8-5v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg>Install on micro:bit
+        </button>
+        <a class="download" href="The-Islands-You-Missed.hex" download aria-label="Download HEX for micro:bit V2">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download HEX</span>
+        </a>
+      </div>
     </nav>
   </header>
   <main>
@@ -67,12 +75,13 @@
       <p>Each wave of newly reached squares makes one note. Its highest square sets the pitch, with the leftmost square winning ties. Moving up climbs two steps of a D major pentatonic scale. Moving right climbs one. The more squares a wave reaches at once, the longer the note rings, up to four squares. The last note of each island lasts an extra 85 milliseconds.</p>
       <p><strong>Try this.</strong> Leave your drawing alone and use the arrow keys to move the cursor to a different corner. Play again. How much of the tune do you recognise?</p>
       <h2>Play on a real micro:bit V2</h2>
-      <p>Save a copy of any project and data you want to keep on the board before installing. Copying a HEX file replaces the current program and can <a href="https://microbit-micropython.readthedocs.io/en/v2-docs/filesystem.html">erase saved files</a>.</p>
-      <ol>
-        <li>Connect the board with a USB data cable.</li>
-        <li><a href="The-Islands-You-Missed.hex" download>Download the HEX file</a> and copy it to the <strong>MICROBIT</strong> drive. Wait for the flashing light on the back to stop.</li>
-        <li>Hold the board flat to centre the blinking dot. Tilt it to move. A, B and the gold logo work as above. Use the reset button on the back to restore the opening map.</li>
-      </ol>
+      <p>Save a copy of any project and data you want to keep on the board before installing. Both methods replace the current program and can <a href="https://microbit-micropython.readthedocs.io/en/v2-docs/filesystem.html">erase saved files</a>.</p>
+      <p>Connect your board with a USB data cable and choose one method.</p>
+      <ul>
+        <li>In Chrome or Edge, click <button type="button" class="install inline-install" aria-haspopup="dialog" aria-controls="installer">Install on micro:bit</button>. Click <strong>Choose board &amp; install</strong>, select your micro:bit and click <strong>Connect</strong>. Keep the cable connected until the page confirms installation.</li>
+        <li>For a manual installation, <a href="The-Islands-You-Missed.hex" download>download the HEX file</a> and copy it to the <strong>MICROBIT</strong> drive. Wait for the flashing light on the back to stop.</li>
+      </ul>
+      <p>Hold the board flat to centre the blinking dot. Tilt it to move. A, B and the gold logo work as above. Use the reset button on the back to restore the opening map.</p>
       <p>The browser synthesises the notes with Web Audio. The small speaker on the board gives them a different tone.</p>
       <footer>
         <a href="main.py" download>MicroPython source</a>

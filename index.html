@@ -9,8 +9,11 @@
   <link rel="icon" href="assets/island.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/jersey.woff2">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="install.css">
   <script defer src="score.js"></script>
   <script defer src="simulator.js"></script>
+  <script defer src="assets/microbit-usb-1.0.3.js"></script>
+  <script defer src="install.js"></script>
 </head>
 <body class="sim">
   <div class="scene" aria-hidden="true"></div>
@@ -24,9 +27,14 @@
         <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path class="loud" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="quiet" d="M16 9l6 6m0-6-6 6"/></svg>
       </button>
       <a href="guide.html" class="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9.3 9a2.8 2.8 0 1 1 4.25 2.45Q12 12.2 12 13.4M12 16.8v.1"/></svg>How to play</a>
-      <a class="download" href="The-Islands-You-Missed.hex" download aria-label="Download HEX for micro:bit V2">
-        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download HEX</span>
-      </a>
+      <div class="transfers">
+        <button class="install" type="button" aria-haspopup="dialog" aria-controls="installer">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3v5m8-5v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg>Install on micro:bit
+        </button>
+        <a class="download" href="The-Islands-You-Missed.hex" download aria-label="Download HEX for micro:bit V2">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download HEX</span>
+        </a>
+      </div>
     </nav>
   </header>
   <main class="instrument">

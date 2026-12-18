@@ -248,7 +248,14 @@
   $('volume').addEventListener('click', toggleMute);
   $('reset').addEventListener('click', reset);
   $('invert').addEventListener('click', invert);
+  document.addEventListener('installer-open', () => {
+    endBrush();
+    endLogo(true);
+    drag = null;
+    stop();
+  });
   document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]')) return;
     if (e.ctrlKey || e.altKey || e.metaKey || e.defaultPrevented) return;
     if (e.key.startsWith('Arrow')) { e.preventDefault(); move(e.key); return; }
     if (e.key === ' ' && e.target.closest('button,a') && !grid.contains(e.target) && e.target.matches(':focus-visible')) return;
