@@ -1,0 +1,5 @@
+/local-backup/
+*restore*.hex
+__pycache__/
+.DS_Store
+Thumbs.db

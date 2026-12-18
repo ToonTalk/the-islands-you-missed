@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#93d9ef">
+  <title>How to play · The Islands You Missed</title>
+  <link rel="icon" href="assets/island.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="manual">
+  <div class="scene" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="index.html#resume" aria-label="The Islands You Missed home">
+      <img src="assets/island.svg" alt="" width="42" height="42">
+      <span>micro:bit</span><span class="version">V2</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="index.html#resume" class="help"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7m-7-7h18"/></svg>Simulator</a>
+      <a class="download" href="The-Islands-You-Missed.hex" download aria-label="Download HEX for micro:bit V2">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download HEX</span>
+      </a>
+    </nav>
+  </header>
+  <main>
+    <h1>How to play</h1>
+    <article>
+      <h2>Make two islands with one dot</h2>
+      <p>Start with the opening map. Press <strong>B</strong> and let the five notes finish. Press <strong>A</strong> to light the centre square, then <strong>B</strong> again. Can you hear the pause between the islands?</p>
+      <div class="example">
+        <figure>
+          <svg viewBox="0 0 100 100" role="img" aria-label="One island with a gap in the central channel">
+            <defs>
+              <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse" x="5" y="5">
+                <rect x="3" y="3" width="12" height="12" rx="2" fill="#45546b"/>
+              </pattern>
+              <g id="starter">
+                <rect width="100" height="100" rx="10" fill="#1c293e"/>
+                <rect x="5" y="5" width="90" height="90" fill="url(#dots)"/>
+                <path d="M44 8h12v12H44zm0 18h12v12H44zm0 36h12v12H44zm0 18h12v12H44z" fill="#ff5f53"/>
+              </g>
+            </defs>
+            <use href="#starter"/>
+          </svg>
+          <figcaption>1 island · 5 notes</figcaption>
+        </figure>
+        <div aria-hidden="true">→</div>
+        <figure>
+          <svg viewBox="0 0 100 100" role="img" aria-label="Two islands divided by a continuous channel">
+            <use href="#starter"/><rect x="44" y="44" width="12" height="12" rx="2" fill="#ff5f53"/>
+          </svg>
+          <figcaption>2 islands · 8 notes</figcaption>
+        </figure>
+      </div>
+      <h2>Play in the browser</h2>
+      <p>Click or tap a square to change it. Drag from a dark square to draw a channel, or from a lit one to erase. The white corners mark where you’ll drop the next pebble.</p>
+      <dl>
+        <dt>Arrow keys</dt><dd>Move the cursor without drawing.</dd>
+        <dt>A</dt><dd>Toggle the square. Hold A and move to make a trail.</dd>
+        <dt>B</dt><dd>Start or stop the music.</dd>
+        <dt>Gold logo</dt><dd>Tap to swap light and dark. Hold until the water rises to clear the map.</dd>
+        <dt>Reset</dt><dd>Return to the opening map.</dd>
+      </dl>
+      <a class="back" href="index.html#resume">Try the simulator <span>→</span></a>
+      <h2>Where do the notes come from?</h2>
+      <p>Every group of dark squares that share an edge forms an island. Corners don’t count. A ripple starts on the nearest island and spreads one square per beat. When it reaches a dead end, it can still travel around the other side of a channel.</p>
+      <p>Each wave of newly reached squares makes one note. Its highest square sets the pitch, with the leftmost square winning ties. Moving up climbs two steps of a D major pentatonic scale. Moving right climbs one. The more squares a wave reaches at once, the longer the note rings, up to four squares. The last note of each island lasts an extra 85 milliseconds.</p>
+      <p><strong>Try this.</strong> Leave your drawing alone and use the arrow keys to move the cursor to a different corner. Play again. How much of the tune do you recognise?</p>
+      <h2>Play on a real micro:bit V2</h2>
+      <p>Save a copy of any project and data you want to keep on the board before installing. Copying a HEX file replaces the current program and can <a href="https://microbit-micropython.readthedocs.io/en/v2-docs/filesystem.html">erase saved files</a>.</p>
+      <ol>
+        <li>Connect the board with a USB data cable.</li>
+        <li><a href="The-Islands-You-Missed.hex" download>Download the HEX file</a> and copy it to the <strong>MICROBIT</strong> drive. Wait for the flashing light on the back to stop.</li>
+        <li>Hold the board flat to centre the blinking dot. Tilt it to move. A, B and the gold logo work as above. Use the reset button on the back to restore the opening map.</li>
+      </ol>
+      <p>The browser synthesises the notes with Web Audio. The small speaker on the board gives them a different tone.</p>
+      <footer>
+        <a href="main.py" download>MicroPython source</a>
+        <a href="https://github.com/ToonTalk/the-islands-you-missed">GitHub repository</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

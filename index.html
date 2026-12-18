@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#93d9ef">
+  <title>The Islands You Missed · micro:bit simulator</title>
+  <meta name="description" content="A musical map for the BBC micro:bit V2. Draw on a 5 × 5 grid, then listen to the islands you leave in the dark. Play in your browser or download the app.">
+  <link rel="icon" href="assets/island.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/jersey.woff2">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="score.js"></script>
+  <script defer src="simulator.js"></script>
+</head>
+<body class="sim">
+  <div class="scene" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="index.html" aria-label="The Islands You Missed home">
+      <img src="assets/island.svg" alt="" width="42" height="42">
+      <span>micro:bit</span><span class="version">V2</span>
+    </a>
+    <nav aria-label="Main">
+      <button id="volume" aria-label="Mute sound" title="Mute sound (M)" class="sound">
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path class="loud" d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path class="quiet" d="M16 9l6 6m0-6-6 6"/></svg>
+      </button>
+      <a href="guide.html" class="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9.3 9a2.8 2.8 0 1 1 4.25 2.45Q12 12.2 12 13.4M12 16.8v.1"/></svg>How to play</a>
+      <a class="download" href="The-Islands-You-Missed.hex" download aria-label="Download HEX for micro:bit V2">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download HEX</span>
+      </a>
+    </nav>
+  </header>
+  <main class="instrument">
+    <div class="intro">
+      <h1>The Islands <span>You Missed</span></h1>
+      <p>Draw on the grid. The islands you leave dark become music.</p>
+    </div>
+    <div class="device">
+      <div class="pcb">
+        <img class="plate" src="assets/board.svg" alt="" draggable="false">
+        <button id="logo" aria-label="Invert the map. Hold to clear." title="Tap to invert · Hold to clear">
+          <svg viewBox="0 0 74 46"><path fill-rule="evenodd" d="M14 3h46l12 20-12 20H14L2 23Zm5 8L12 23l7 12h36l7-12-7-12z"/><circle cx="28" cy="23" r="5"/><circle cx="46" cy="23" r="5"/></svg>
+        </button>
+        <button class="switch left" id="a" aria-label="A, draw or erase" title="Toggle the cursor cell (A)"><span>A</span></button>
+        <div id="matrix" role="group" aria-label="Musical map. Use arrow keys to move and A to draw or erase." aria-describedby="directions"></div>
+        <button class="switch right" id="b" aria-label="B, play or stop" title="Play or stop (B)"><span>B</span></button>
+      </div>
+      <div class="hint draw" aria-hidden="true">Draw / erase
+        <svg viewBox="0 0 76 38"><path d="M3 3q14 30 68 26m-11-9 12 9-13 7"/></svg>
+      </div>
+      <div class="hint listen" aria-hidden="true">Play / stop
+        <svg viewBox="0 0 76 38"><path d="M3 3q14 30 68 26m-11-9 12 9-13 7"/></svg>
+      </div>
+    </div>
+    <div class="console">
+      <div class="controls">
+        <button class="key" id="reset" title="Restore the opening map (R)">
+          <svg viewBox="0 0 24 24"><path d="M3 4v6h6M3.6 9a8.7 8.7 0 1 1 .7 8"/></svg>Reset
+        </button>
+        <button class="key primary" id="play" aria-keyshortcuts="Space b">
+          <svg viewBox="0 0 24 24"><path class="triangle" d="M6 3v18l15-9Z"/><rect class="square" x="4" y="4" width="16" height="16" rx="1.5"/></svg>
+          <span>Play</span>
+        </button>
+        <button class="key" id="invert" title="Swap land and water (I)">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 1 0 0 18z" fill="currentColor"/></svg>Invert
+        </button>
+      </div>
+      <div class="readout" role="status">
+        <span><svg viewBox="0 0 24 24"><path d="M2 20q2-5 10-5t10 5M10 15q0-5-2-8m0 0q-2-5-6-2m6 2q-4-1-5 3m5-3q0-5 4-5m-4 5q3-3 7 0m-7 0q4 0 5 4"/></svg><span id="islands">1 island</span></span>
+        <i></i>
+        <span><svg viewBox="0 0 24 24"><path d="M8 17V6l12-3v11M8 9l12-3"/><ellipse cx="5" cy="17.5" rx="3" ry="2.5" fill="currentColor"/><ellipse cx="17" cy="14.5" rx="3" ry="2.5" fill="currentColor"/></svg><span id="notes">5 notes</span></span>
+      </div>
+      <p id="notice" role="alert" hidden></p>
+    </div>
+    <p id="directions" class="sr">Choose a square or drag across the grid. The gold logo inverts the map when tapped and clears it when held. Press B or Space to play.</p>
+    <noscript>Enable JavaScript to play the simulator, or use Download HEX to play on a micro:bit V2.</noscript>
+  </main>
+</body>
+</html>

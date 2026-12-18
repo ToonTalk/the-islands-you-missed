@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 382">
+  <defs>
+    <linearGradient id="case" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#29394c"/><stop offset=".58" stop-color="#1b2738"/><stop offset="1" stop-color="#121d2c"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2=".35" y2="1">
+      <stop stop-color="#fbc362"/><stop offset=".3" stop-color="#ffe396"/><stop offset=".65" stop-color="#f2b74b"/><stop offset="1" stop-color="#ffda79"/>
+    </linearGradient>
+    <g id="tracks" fill="none" stroke="#425268" stroke-linejoin="round" stroke-width="2.6">
+      <path d="M140 15v21l-25 25H86l-18 18v8M110 19v14L94 49H63L43 69v31m-21 1V65l30-30h26l14-14M129 122V97l-16-16H95"/>
+      <path d="M18 228v23l24 24v40m-10-89v15l32 32v31m-14-81v15l26 26v42m0-83v14l28 28v35m17-81v28l-14 14m20 36v-30l18-18"/>
+      <path d="M168 29v21l-24 24M189 21v24h16m-80 49 21 21"/>
+      <g fill="#566379" stroke="#28354b">
+        <circle cx="68" cy="87" r="5"/><circle cx="95" cy="81" r="5"/><circle cx="43" cy="100" r="5"/>
+        <circle cx="110" cy="19" r="5"/><circle cx="140" cy="15" r="5"/><circle cx="168" cy="29" r="5"/>
+        <circle cx="50" cy="223" r="5"/><circle cx="76" cy="223" r="5"/><circle cx="121" cy="219" r="5"/>
+      </g>
+    </g>
+    <g id="pins">
+      <path fill="url(#metal)" d="M-30 380v-46a30 30 0 0 1 60 0v46z"/>
+      <path fill="#111b2c" d="M-6 381v-5a6 6 0 1 1 12 0v5z"/>
+      <circle r="18" cy="337" fill="#fff0ab"/><circle r="18" cy="335" fill="#101927"/>
+      <path d="M-16 342a18 18 0 0 1 32 0 17.5 17.5 0 1 0-32 0" fill="#030c19"/>
+      <path d="M-25 329a26 26 0 0 1 50 0" fill="none" stroke="#fff1aa" stroke-width="2"/>
+    </g>
+    <g id="edge" fill="url(#metal)">
+      <rect width="9" height="64" y="316"/><rect width="9" height="64" y="316" x="14"/>
+      <rect width="9" height="64" y="316" x="28"/><rect width="9" height="64" y="316" x="42"/>
+    </g>
+    <g id="stud">
+      <circle r="10" fill="#0c1929"/><circle r="7" fill="#efbd64"/><circle r="4.5" fill="#132033"/>
+    </g>
+  </defs>
+  <rect x="2" y="2" width="516" height="378" rx="24" fill="url(#case)" stroke="#101b2a" stroke-width="4"/>
+  <rect x="6" y="6" width="508" height="370" rx="20" stroke="#62758a" stroke-width="2" opacity=".44" fill="none"/>
+  <path d="M21 5h478" stroke="#718196" opacity=".65" stroke-width="2"/>
+  <g opacity=".5"><use href="#tracks"/><use href="#tracks" transform="translate(520) scale(-1 1)"/></g>
+  <use href="#stud" x="28" y="28"/><use href="#stud" x="492" y="28"/>
+  <g fill="#79d3c6">
+    <path d="M48 21h11v11H48zm16 0h11v11H64zm0 16h11v11H64zM48 53h11v11H48zM80 37h11v11H80z"/>
+    <path d="M449 20h10v10h-10zm-16 16h10v10h-10zm16 16h10v10h-10z" opacity=".7"/>
+  </g>
+  <circle cx="388" cy="36" r="7" fill="#131c2a" stroke="#a9b5ba" stroke-width="2"/>
+  <path d="M378 45q10 9 20 0m-10 4v7" stroke="#a9b5ba" stroke-width="2" fill="none"/>
+  <rect x="367" y="30" width="7" height="11" rx="2" fill="#596471"/>
+  <path d="M8 315h8v57l-8-6zm496 0h8v51l-8 6z" fill="url(#metal)"/>
+  <use href="#pins" x="22" transform="translate(31)"/>
+  <use href="#pins" x="172"/><use href="#pins" x="291"/><use href="#pins" x="410"/><use href="#pins" x="472"/>
+  <use href="#edge" x="87"/><use href="#edge" x="206"/><use href="#edge" x="325"/>
+  <g fill="#ffe19a" font-size="18" font-weight="bold" font-family="monospace" text-anchor="middle">
+    <text x="53" y="297">0</text><text x="172" y="297">1</text><text x="291" y="297">2</text>
+    <text x="410" y="297">3V</text><text x="472" y="297">GND</text>
+  </g>
+</svg>
